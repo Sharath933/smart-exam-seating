@@ -1,125 +1,202 @@
+# 🪑 Smart Exam Seating
 
-# 🪑 Exam Seating Arrangement System
+A web-based application that automates examination seating arrangements, manages room allocation, and enables students to find their assigned examination rooms.
 
-A web-based application designed to manage and generate seating arrangements for college examinations. Built using modern web development technologies with a clean and user-friendly interface.
+## 👨‍💻 Repository Maintainer
+
+**Sharath Lakkakula**
+
+- 🎓 BE in Information Technology
+- 🏫 Sreenidhi Institute of Science and Technology
+- 📍 Hyderabad, India
+- 💻 [GitHub](https://github.com/Sharath933)
+- 🔗 [LinkedIn](https://www.linkedin.com/in/lakkakula-sharath-46ba48293/)
+
+---
 
 ## 🔍 Overview
 
-This project provides a platform for both **Students** and **Admins**:
+Smart Exam Seating simplifies examination management through automated seating allocation.
 
-- **Students** can check their seating details using their roll number.
-- **Admins** can configure seating layouts, allocate rooms based on capacity and roll numbers, and ensure no two students from the same branch sit adjacent to each other using a Graph Coloring Algorithm.
+- **Students:** Find their allocated examination room using their roll number.
+- **Admins:** Configure rooms, select branches, enter roll number ranges and generate seating arrangements.
 
-### ✨ Features
+## ✨ Features
 
-- 📄 **Homepage** with introduction and credits
-- 👨‍🎓 **Student Panel** to check room allocation
-- 🛠️ **Admin Panel** for room and student management
-- 🧠 Intelligent **Graph Coloring**-based arrangement
-- 📦 MongoDB for persistent data storage
-- 🧾 PDF & Excel report generation
-- 📧 Email notifications for seating information
+- Automated seating allocation
+- Branch-wise student distribution
+- Room capacity management
+- Student room lookup
+- Roll number validation
+- Duplicate allocation checks
+- MongoDB database integration
+- Downloadable PDF reports
 
-## 🖥️ Screenshot
+## 🛠️ Technology Stack
 
-![Homepage](https://github.com/srinivaspotharaju/exam-seating-arrangement-/blob/10a0747d7c65898291b6f877d5ee7ac98e2384d0/homepage.png)
+| Technology | Tools |
+|------------|-------|
+| Frontend | React.js, HTML, CSS, JavaScript |
+| Backend | Python, Flask |
+| Database | MongoDB |
+| API | REST API, Axios |
+| PDF Generation | ReportLab |
+| Development Tools | VS Code, Git, GitHub |
 
-## 👨‍💻 Designed By
+---
 
-- **P. Srinivas**
-- **E. Krishna**
+## 🏠 Homepage
 
-## 🛠️ Tech Stack
-
-| Frontend      | Backend       | Database  |
-| ------------- | ------------- | ----------|
-| React.js      | Flask (Python)| MongoDB   |
+![Homepage](./homepage.png)
 
 ## 🚀 Getting Started
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/srinivaspotharaju/exam-seating-arrangement-
-   cd exam-seating
+### Prerequisites
 
+- Python 3
+- Node.js
+- MongoDB
+- Git
+- VS Code (optional)
 
+### 1. Clone the Repository
 
+```bash
+git clone https://github.com/Sharath933/smart-exam-seating.git
+cd smart-exam-seating
+```
 
+### 2. Backend Setup
 
+Start your local MongoDB service and run the following commands in Windows Command Prompt.
 
+```bash
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install flask flask-cors pymongo reportlab
+python app.py
+```
 
+Backend URL: http://localhost:5000
 
+### 3. Frontend Setup
 
+Open another terminal in the project root directory.
 
-..................................................
-## 🧑‍💼 Admin - Seating Arrangement
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-The Admin interface allows for dynamic configuration of seating based on branch and room capacity. Key functionalities include:
+Frontend URL: http://localhost:5173
 
-![Admin Seating Panel](https://github.com/srinivaspotharaju/exam-seating-arrangement-/blob/9a5d763c5ea28ba8792a160c441fd7909ba76b02/adminpage.png)
+---
 
-### 🔧 Features Shown:
-- **Room Selection:** Dropdown to choose a block/room (e.g., C-301).
-- **Branch Selection:** Multi-branch dropdown to enable input sections for each selected branch.
-- **Roll Number Input:**
-  - Admin inputs **start** and **end** roll numbers for each branch (CSE, IT, MECH).
-  - Format: `1601-22-XXX-NNN` (e.g., `1601-22-733-001` to `1601-22-733-010`).
+## 🧑‍💼 Admin Panel
 
-### 🟢 Actions:
-- ✅ **Submit:** Saves input data to the database (MongoDB).
-- 🔵 **Generate:** Triggers the seating algorithm (e.g., graph coloring) to assign seats ensuring no two students from the same branch sit adjacent.
-- 🟠 **Download PDF:** Exports the generated seating plan as a downloadable PDF report.
+![Admin Seating Panel](./adminpage.png)
 
-📌 This panel is central to managing room-wise exam arrangements with fair and conflict-free seat allocation.
+### Features
 
-...............................................................................
-## 🗃️ MongoDB - Seating Arrangement Storage
+- Select examination rooms.
+- Select multiple branches.
+- Enter starting and ending roll numbers.
+- Validate student information.
+- Generate seating arrangements.
+- Download printable PDF reports.
 
-The seating arrangement data is stored in the `exam_seating` database under the `seating_arrangement` collection.
+### Available Actions
 
-![MongoDB Compass - Seating Arrangement](https://github.com/srinivaspotharaju/exam-seating-arrangement-/blob/652967ca02b10aac9bd72ff250cdfb7a279ebcda/database.png)
+| Button | Functionality |
+|--------|---------------|
+| Submit | Saves input data to MongoDB |
+| Generate | Generates the seating arrangement |
+| Download PDF | Downloads the seating report |
 
+---
 
+## 🧠 Seating Allocation Algorithm
 
+The application uses a branch-wise round-robin approach to distribute students across available seats.
 
-.........................................................................................................................
-## 🪑 Seating Arrangement Output (PDF)
+### Working Process
 
-The system generates a classroom-wise seating layout in a **tabular PDF format** after applying the graph coloring algorithm.
+1. Collect student roll number ranges.
+2. Validate room capacity.
+3. Group students according to their branches.
+4. Allocate seats by alternating between branches.
+5. Leave unused seats blank.
+6. Store the generated arrangement in MongoDB.
+7. Generate a printable PDF report.
 
-![Seating Arrangement PDF](https://github.com/srinivaspotharaju/exam-seating-arrangement-/blob/1b564538ec63d1caf9c89223f700e055bddc4d72/seating%20arrangement.png)
+The algorithm aims to reduce same-branch adjacency, although complete separation is not guaranteed.
 
-### 📐 Layout Specifications:
-- **Room:** C-301
-- **Dimensions:** 5 columns × 6 rows (total 30 seats)
-- **Empty Seats:** Automatically left blank when student count is < 30.
-- **Format:** Each cell includes:
-  - Full **Roll Number**
-  - **Branch Code** (e.g., CSE, IT, MECH)
+---
 
-### 🎯 Objective:
-Ensures no two students of the same branch are seated **adjacent** (front, back, left, right), thereby minimizing cheating risks and maintaining discipline.
+## 🗃️ Database Management
 
-### 📥 How to Use:
-- Click the **Download PDF** button from the Admin Panel after generating seating.
-- PDF auto-downloads in a printable format for physical distribution.
-.......................................................................................................................
+![MongoDB Database](./database.png)
+
+**Database:** exam_seating
+
+| Collection | Purpose |
+|------------|---------|
+| raw_data | Stores submitted information |
+| seating_arrangement | Stores generated seating plans |
+
+---
+
+## 🪑 Seating Arrangement Output
+
+![Seating Arrangement](./seating%20arrangement.png)
+
+### Example Layout
+
+- Room Number: C-301
+- Rows: 6
+- Columns: 5
+- Total Capacity: 30
+- Output Format: PDF
+
+Each occupied seat displays the student's roll number and branch.
+
+---
+
 ## 🎓 Student Room Lookup
 
-Students can check their allotted **exam room** by entering their roll number in the Student Portal.
+![Student Room Lookup](./student%20lookup.png)
 
-![Student Room Lookup](https://github.com/srinivaspotharaju/exam-seating-arrangement-/blob/87b31aae185c7665e817334ba25ccc41da277bb4/student%20lookup.png)
+Students can find their allocated examination room by entering their roll number.
 
-### 🔍 Features:
-- Input field to **enter roll number**
-- On clicking **Find Room**:
-  - Displays **Room Number**
-  - Displays **Exam Date**
+### Example
 
-### ✅ Example:
-- **Input:** `1601-22-733-010`
-- **Output:**
-  - 🏫 **Room Number:** C-301  
-  - 📅 **Date:** April 25, 2025
+- Roll Number: 1601-22-733-010
+- Room Number: C-301
+- Date: Current lookup date
 
-This feature ensures quick and accurate seat lookup without requiring printed lists or manual queries.
+---
+
+## 🔮 Future Enhancements
+
+- Graph coloring-based seating optimization
+- Email notifications
+- Excel report generation
+- QR code-based seat lookup
+- Secure administrator authentication
+- Cloud deployment
+
+---
+
+
+## 📬 Contact
+
+**Sharath Lakkakula**
+
+- [GitHub](https://github.com/Sharath933)
+- [LinkedIn](https://www.linkedin.com/in/lakkakula-sharath-46ba48293/)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!

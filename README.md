@@ -189,7 +189,6 @@ Students can find their allocated examination room by entering their roll number
 
 ---
 
-
 ## 📬 Contact
 
 **Sharath Lakkakula**
